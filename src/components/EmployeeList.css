@@ -1,0 +1,38 @@
+.employee-list {
+  list-style: none;
+}
+
+.employee-item {
+  width: 100%;
+  padding: 15px;
+  margin-bottom: 10px;
+  background: white;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+  text-align: left;
+  font-family: inherit;
+}
+
+.employee-item:hover {
+  transform: translateX(5px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.employee-item.active {
+  border-color: #667eea;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+}
+
+.employee-item h3 {
+  color: #333;
+  margin-bottom: 5px;
+  font-size: 1.1em;
+}
+
+.employee-item p {
+  color: #666;
+  font-size: 0.9em;
+}
+

@@ -1,0 +1,108 @@
+[
+  {
+    "id": "aleksandr.skokov",
+    "name": "Aleksandr Skokov",
+    "email": "aleksandr.skokov@apriorit.com",
+    "position": "SD4",
+    "department": "Front&Back",
+    "status": "paid",
+    "workload": "50%",
+    "projects": [
+      {
+        "name": "Censornet",
+        "pm": ["Vadym Scherbinok"],
+        "dm": ["Ivan Ivaneichyk"]
+      },
+      {
+        "name": "HomeWaw",
+        "pm": ["Vadym Scherbinok"],
+        "dm": []
+      }
+    ]
+  },
+  {
+    "id": "mykola.zhuravlyov",
+    "name": "Mykola Zhuravlyov",
+    "email": "mykola.zhuravlyov@apriorit.com",
+    "position": "SD2",
+    "department": "Front&Back",
+    "status": "backup",
+    "workload": "100%",
+    "projects": [
+      {
+        "name": "Censornet",
+        "pm": ["Vadym Scherbinok"],
+        "dm": ["Ivan Ivaneichyk", "Aleksandr Skokov"]
+      }
+    ]
+  },
+  {
+    "id": "ivan.panchenko",
+    "name": "Ivan Panchenko",
+    "email": "ivan.panchenko@apriorit.com",
+    "position": "SD3",
+    "department": "Front&Back",
+    "status": "paid",
+    "workload": "100%",
+    "projects": [
+      {
+        "name": "NFVR",
+        "pm": [],
+        "dm": ["Anton Kotic"]
+      }
+    ]
+  },
+  {
+    "id": "alexey.erko",
+    "name": "Alexey Erko",
+    "email": "alexey.erko@apriorit.com",
+    "position": "WP4",
+    "department": "Front&Back",
+    "status": "notpaid",
+    "workload": "100%",
+    "projects": [
+      {
+        "name": "Apriorit",
+        "pm": ["Natalia Rozhko"],
+        "dm": ["Ivan Mikitchak"]
+      },
+      {
+        "name": "Ekran",
+        "pm": [],
+        "dm": []
+      }
+    ]
+  },
+  {
+    "id": "dmytro.kerimet",
+    "name": "Dmytro Kerimet",
+    "email": "dmytro.kerimet@apriorit.com",
+    "position": "SD5",
+    "department": "Front&Back",
+    "status": "paid",
+    "workload": "20/80%",
+    "projects": [
+      {
+        "name": "Carrier",
+        "pm": ["Natalia Rozhko"],
+        "dm": []
+      },
+      {
+        "name": "Feedback",
+        "pm": ["Natalia Rozhko"],
+        "dm": []
+      },
+      {
+        "name": "WP consulting",
+        "pm": ["Natalia Rozhko"],
+        "dm": []
+      },
+      {
+        "name": "Seclore",
+        "pm": ["Vadym Scherbinok"],
+        "dm": []
+      }
+    ]
+  }
+]
+
