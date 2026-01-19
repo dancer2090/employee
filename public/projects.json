@@ -1,0 +1,131 @@
+[
+  {
+    "id": "censornet",
+    "dm": "ivan.ivaneichyk",
+    "name": "Censornet",
+    "employees": [
+      {
+        "id": "aleksandr.skokov",
+        "name": "Aleksandr Skokov"
+      },
+      {
+        "id": "mykola.zhuravlyov",
+        "name": "Mykola Zhuravlyov"
+      },
+      {
+        "id": "ivan.ivaneichyk",
+        "name": "Ivan Ivaneichyk"
+      }
+    ]
+  },
+  {
+    "id": "homewaw",
+    "name": "HomeWaw",
+    "employees": [
+      {
+        "id": "aleksandr.skokov",
+        "name": "Aleksandr Skokov"
+      }
+    ]
+  },
+  {
+    "id": "nfvr",
+    "name": "NFVR",
+    "employees": [
+      {
+        "id": "ivan.panchenko",
+        "name": "Ivan Panchenko"
+      }
+    ]
+  },
+  {
+    "id": "apriorit",
+    "name": "Apriorit",
+    "employees": [
+      {
+        "id": "alexey.erko",
+        "name": "Alexey Erko"
+      }
+    ]
+  },
+  {
+    "id": "ekran",
+    "name": "Ekran",
+    "employees": [
+      {
+        "id": "alexey.erko",
+        "name": "Alexey Erko"
+      }
+    ]
+  },  
+  {
+    "id": "carrier",
+    "name": "Carrier",
+    "employees": [
+      {
+        "id": "dmytro.kerimet",
+        "name": "Dmytro Kerimet"
+      }
+    ]
+  },
+  {
+    "id": "feedback",
+    "name": "Feedback",
+    "employees": [
+      {
+        "id": "dmytro.kerimet",
+        "name": "Dmytro Kerimet"
+      }
+    ]
+  },
+  {
+    "id": "wp-consulting",
+    "name": "WP consulting",
+    "employees": [
+      {
+        "id": "dmytro.kerimet",
+        "name": "Dmytro Kerimet"
+      }
+    ]
+  },
+  {
+    "id": "seclore",
+    "name": "Seclore",
+    "employees": [
+      {
+        "id": "dmytro.kerimet",
+        "name": "Dmytro Kerimet"
+      }
+    ]
+  },
+  {
+    "id": "sherweb",
+    "dm": "ivan.ivaneichyk",
+    "name": "Sherweb",
+    "employees": [
+      {
+        "id": "oleksandr.prisikar",
+        "name": "Oleksandr Prysykar"
+      },
+      {
+        "id": "ivan.ivaneichyk",
+        "name": "Ivan Ivaneichyk"
+      }
+    ]
+  },
+  {
+    "id": "awayinc",
+    "dm": "ivan.ivaneichyk",
+    "name": "Away Inc",
+    "employees": [
+      {
+        "id": "skavronskiy.ilya",
+        "name": "Illia Skavronskyi"
+      },
+      {
+        "id": "ivan.ivaneichyk",
+        "name": "Ivan Ivaneichyk"
+      }
+    ]
+  }
+]

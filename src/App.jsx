@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import EmployeeList from './components/EmployeeList'
 import EmployeeDetails from './components/EmployeeDetails'
+import { generateReportLines, generateReportHtmlLines } from './utils/reportGenerator'
 import './App.css'
 
 function App() {
@@ -78,81 +79,37 @@ function App() {
     window.open(url, '_blank', 'noopener,noreferrer')
   }
 
-  const formatWorkloadText = (employee) => {
-    const workload = employee.workload || ''
-    const status = employee.status || ''
-    
-    let statusText = ''
-    if (status) {
-      const statusMap = {
-        'paid': 'Paid',
-        'backup': 'Backup',
-        'notpaid': 'Not Paid',
-        'partiallypaid': 'Partially Paid'
-      }
-      statusText = statusMap[status.toLowerCase()] || capitalizeFirst(status)
-    }
-    
-    // Default: list projects with workload
-    return `Workload - ${workload}. ${statusText ? statusText + '.' : ''}`
-  }
-
-  const capitalizeFirst = (str) => {
-    if (!str) return ''
-    return str.charAt(0).toUpperCase() + str.slice(1)
-  }
-
-  const generateReport = () => {
+  const generateReport = async () => {
     if (employees.length === 0) {
       alert('Нет данных о сотрудниках')
       return
     }
 
-    const reportLines = []
-
-    employees.forEach((employee, index) => {
-      // Name
-      reportLines.push(employee.name)
-      
-      // Position
-      reportLines.push(employee.position)
-      
-      // Projects list
-      const projects = employee.projects || []
-      if (projects.length > 0) {
-        const projectNames = projects.map(p => p.name).join(', ')
-        reportLines.push(projectNames)
-      } else {
-        reportLines.push('')
-      }
-      
-      // Empty line
-      reportLines.push('')
-      
-      // SEP (empty as requested)
-      reportLines.push('SEP: ')
-      
-      // Empty line
-      reportLines.push('')
-      
-      // Workload information
-      const workloadText = formatWorkloadText(employee)
-      reportLines.push(workloadText)
-      
-      // Empty line between employees (except last)
-      if (index < employees.length - 1) {
-        reportLines.push('')
-      }
-    })
+    const reportLines = await generateReportLines(employees)
+    const reportHtmlLines = await generateReportHtmlLines(employees)
 
     const reportText = reportLines.join('\n')
+    const reportHtml = reportHtmlLines.join('<br>')
     
-    // Copy to clipboard
-    navigator.clipboard.writeText(reportText).then(() => {
+    // Copy HTML to clipboard for email clients
+    const htmlContent = `<html><body>${reportHtml}</body></html>`
+    const textContent = reportText
+    
+    const clipboardItem = new ClipboardItem({
+      'text/html': new Blob([htmlContent], { type: 'text/html' }),
+      'text/plain': new Blob([textContent], { type: 'text/plain' })
+    })
+    
+    navigator.clipboard.write([clipboardItem]).then(() => {
       alert('Отчет скопирован в буфер обмена!')
     }).catch(err => {
       console.error('Ошибка копирования в буфер обмена:', err)
-      alert('Не удалось скопировать отчет. Попробуйте еще раз.')
+      // Fallback to plain text if HTML copy fails
+      navigator.clipboard.writeText(reportText).then(() => {
+        alert('Отчет скопирован в буфер обмена (текст без форматирования)!')
+      }).catch(() => {
+        alert('Не удалось скопировать отчет. Попробуйте еще раз.')
+      })
     })
   }
 
@@ -187,7 +144,7 @@ function App() {
               Command backdated hours
             </button>
             <button 
-              type="button" 
+              type="button"
               className="header-link generate-report-btn"
               onClick={generateReport}
             >
