@@ -67,7 +67,7 @@
         "dm": ["Ivan Mikitchak"]
       },
       {
-        "name": "Ekran",
+        "name": "Syteca",
         "pm": [],
         "dm": []
       }
@@ -89,7 +89,7 @@
       },
       {
         "name": "Feedback",
-        "pm": ["Natalia Rozhko"],
+        "pm": ["Olga Levchenko"],
         "dm": []
       },
       {
@@ -100,6 +100,11 @@
       {
         "name": "Seclore",
         "pm": ["Vadym Scherbinok"],
+        "dm": []
+      },
+      {
+        "name": "Tezex",
+        "pm": ["Olga Levchenko"],
         "dm": []
       }
     ]

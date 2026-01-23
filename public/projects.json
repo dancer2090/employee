@@ -127,5 +127,16 @@
         "name": "Ivan Ivaneichyk"
       }
     ]
+  },
+  {
+    "id": "tezex",
+    "dm": "",
+    "name": "Tezex",
+    "employees": [
+      {
+        "id": "dmytro.kerimet",
+        "name": "Dmytro Kerimet"
+      }
+    ]
   }
 ]
