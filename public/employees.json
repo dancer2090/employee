@@ -5,8 +5,8 @@
     "email": "aleksandr.skokov@apriorit.com",
     "position": "SD4",
     "department": "Front&Back",
-    "status": "paid",
-    "workload": "50%",
+    "status": "paid/backup",
+    "workload": "100%",
     "projects": [
       {
         "name": "Censornet",
