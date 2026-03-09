@@ -1,7 +1,10 @@
 import React, { useState, useEffect } from 'react'
 import EmployeeList from './components/EmployeeList'
 import EmployeeDetails from './components/EmployeeDetails'
+import EmployeeJsonEditorModal from './components/EmployeeJsonEditorModal'
 import { generateReportLines, generateReportHtmlLines } from './utils/reportGenerator'
+import { validateEmployeeJsonForEdit } from './utils/employeeValidators'
+import { saveEmployees } from './utils/api'
 import './App.css'
 
 function App() {
@@ -22,9 +25,12 @@ function App() {
   const [loading, setLoading] = useState(true)
   const [startDate, setStartDate] = useState(getDefaultStartDate())
   const [endDate, setEndDate] = useState(getDefaultEndDate())
+  const [isEditorOpen, setIsEditorOpen] = useState(false)
+  const [editingEmployee, setEditingEmployee] = useState(null)
 
   useEffect(() => {
     loadEmployees()
+    loadProjects()
   }, [])
 
   const loadEmployees = async () => {
@@ -39,8 +45,53 @@ function App() {
     }
   }
 
+  const loadProjects = async () => {
+    try {
+      const response = await fetch('/projects.json')
+      const data = await response.json()
+      setProjects(data)
+    } catch (error) {
+      console.error('Ошибка загрузки проектов:', error)
+    }
+  }
+
   const handleSelectEmployee = (employee) => {
     setSelectedEmployee(employee)
+  }
+
+  const handleEditEmployeeJson = (employee) => {
+    setEditingEmployee(employee)
+    setIsEditorOpen(true)
+  }
+
+  const handleCloseEditor = () => {
+    setIsEditorOpen(false)
+    setEditingEmployee(null)
+  }
+
+  const handleSaveEmployeeJson = (editedJson, { setValidationError }) => {
+    try {
+      const validated = validateEmployeeJsonForEdit(editedJson)
+      const updatedEmployee = validated.employee
+
+      const newEmployees = employees.map((emp) =>
+        emp.id === updatedEmployee.id ? updatedEmployee : emp
+      )
+
+      setEmployees(newEmployees)
+      saveEmployees(newEmployees)
+
+      if (selectedEmployee?.id === updatedEmployee.id) {
+        setSelectedEmployee(updatedEmployee)
+      }
+
+      handleCloseEditor()
+    } catch (e) {
+      console.error(e)
+      if (setValidationError) {
+        setValidationError(e.message || 'Validation failed')
+      }
+    }
   }
 
   const formatDateForUrl = (dateString) => {
@@ -150,6 +201,14 @@ function App() {
             >
               Generate report
             </button>
+            <a 
+              href="https://apriorit0.sharepoint.com/:x:/r/sites/RealResources/_layouts/15/Doc.aspx?sourcedoc=%7B28AADED2-04C6-430C-AB88-FADBE0E24E00%7D&file=Real%20Resources%20Shared.xlsx&action=default&mobileredirect=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="header-link"
+            >
+              Workload
+            </a>
           </div>
         </form>
       </div>
@@ -174,6 +233,7 @@ function App() {
               employee={selectedEmployee} 
               startDate={startDate}
               endDate={endDate}
+              onEditJson={handleEditEmployeeJson}
             />
           ) : (
             <div className="empty-state">
@@ -183,6 +243,12 @@ function App() {
           )}
         </div>
       </div>
+      <EmployeeJsonEditorModal
+        isOpen={isEditorOpen}
+        employee={editingEmployee}
+        onClose={handleCloseEditor}
+        onSave={handleSaveEmployeeJson}
+      />
     </div>
   )
 }

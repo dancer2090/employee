@@ -1,7 +1,8 @@
 import React from 'react'
+import PropTypes from 'prop-types'
 import './EmployeeDetails.css'
 
-function EmployeeDetails({ employee, startDate, endDate }) {
+function EmployeeDetails({ employee, startDate, endDate, onEditJson }) {
   const formatDateForUrl = (dateString) => {
     if (!dateString) return ''
     const date = new Date(dateString)
@@ -38,7 +39,18 @@ function EmployeeDetails({ employee, startDate, endDate }) {
   return (
     <div className="employee-details">
       <div className="employee-header">
-        <h2>{employee.name}</h2>
+        <div className="employee-header-top">
+          <h2>{employee.name}</h2>
+          {onEditJson && (
+            <button
+              type="button"
+              className="employee-edit-button"
+              onClick={() => onEditJson(employee)}
+            >
+              Edit JSON
+            </button>
+          )}
+        </div>
         <div className="position">{employee.position}</div>
         <div className="department">Отдел: {employee.department}</div>
         {employee.status && (
@@ -68,8 +80,8 @@ function EmployeeDetails({ employee, startDate, endDate }) {
         <div className="projects-section">
           <h3>Проекты</h3>
           <div className="projects-list">
-            {projects.map((project, index) => (
-              <div key={index} className="project-card">
+          {projects.map((project) => (
+              <div key={project.name} className="project-card">
                 <div className="project-name">{project.name}</div>
                 <div className="project-roles">
                   {project.pm && project.pm.length > 0 && (
@@ -104,4 +116,26 @@ function EmployeeDetails({ employee, startDate, endDate }) {
 }
 
 export default EmployeeDetails
+
+EmployeeDetails.propTypes = {
+  employee: PropTypes.shape({
+    id: PropTypes.string,
+    name: PropTypes.string,
+    email: PropTypes.string,
+    position: PropTypes.string,
+    department: PropTypes.string,
+    status: PropTypes.string,
+    workload: PropTypes.string,
+    projects: PropTypes.arrayOf(
+      PropTypes.shape({
+        name: PropTypes.string,
+        pm: PropTypes.arrayOf(PropTypes.string),
+        dm: PropTypes.arrayOf(PropTypes.string),
+      })
+    ),
+  }),
+  startDate: PropTypes.string,
+  endDate: PropTypes.string,
+  onEditJson: PropTypes.func,
+}
 
